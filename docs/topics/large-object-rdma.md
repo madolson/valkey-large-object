@@ -12,14 +12,14 @@ The Valkey connection carries only the command, the key, a list of memory region
 
 ## Comparison with Valkey RDMA connections
 
-Valkey also has its own [RDMA support](RDMA.md), which is a connection type for the full RESP protocol.
+Valkey also has its own [RDMA support](https://valkey.io/topics/RDMA/), which is a connection type for the full RESP protocol.
 The two features are different and independent.
 
 | | Valkey RDMA connection | Large object RDMA commands |
 |:--|:--|:--|
 | What RDMA carries | All commands and replies, in place of TCP | Only the object payload of `BLOB.RDMA_SET` and `BLOB.RDMA_GET` |
 | Commands and replies | Over RDMA | Over the normal Valkey connection, usually TCP |
-| How to turn it on | Load `valkey-rdma.so` with `bind` and `port` (see [RDMA support](RDMA.md)) | Load the module and set `largeobj.fabric-provider` |
+| How to turn it on | Load `valkey-rdma.so` with `bind` and `port` (see [RDMA support](https://valkey.io/topics/RDMA/)) | Load the module and set `largeobj.fabric-provider` |
 | RDMA interface | RDMA verbs with reliable connection (RC) queue pairs | libfabric, with the `EfaDirect` or `Emulated` provider |
 | Data movement | Each side writes the RESP byte stream into a receive buffer of the other side | The server does one-sided RDMA reads and writes between registered client memory and its DRAM segments |
 | Session setup | RDMA connection setup and feature negotiation | `BLOB.RDMA_HELLO` one time on each Valkey connection |
