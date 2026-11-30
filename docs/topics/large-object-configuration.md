@@ -30,7 +30,7 @@ valkey-server --loadmodule /path/to/libvalkey_large_object.so \
   --largeobj.max-object-size 32mb
 ```
 
-With [`MODULE LOADEX`](../commands/module-loadex.md):
+With [`MODULE LOADEX`](https://valkey.io/commands/module-loadex/):
 
 ```
 MODULE LOADEX /path/to/libvalkey_large_object.so CONFIG largeobj.operating-mode Dram CONFIG largeobj.segment-size 64mb CONFIG largeobj.max-object-size 32mb

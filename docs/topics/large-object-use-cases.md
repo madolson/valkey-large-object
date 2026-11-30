@@ -136,7 +136,7 @@ If the reply is `[6291456, <crc>]`, the first 4MB are in the first buffer and th
   A connection pool with a session on each connection prevents a handshake on each request.
 * Register buffers one time and use them again.
   Memory registration is expensive.
-* To send many large object commands together, use a [pipeline](pipelining.md).
+* To send many large object commands together, use a [pipeline](https://valkey.io/topics/pipelining/).
   The data commands are not permitted in transactions or scripts (see [Limitations](large-object.md#limitations)).
 * Keep each object at or below `largeobj.max-object-size`.
   Split larger data into more keys, for example one key for each layer range or each shard.
